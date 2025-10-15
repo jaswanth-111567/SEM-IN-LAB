@@ -1,0 +1,35 @@
+Problem Statement
+
+Face recognition is an important task in computer vision used in areas such as security, authentication, and human-computer interaction.
+The challenge lies in detecting and identifying faces accurately despite variations in lighting, facial expressions, pose, and background.
+Traditional single classifiers struggle with high-dimensional data such as face images. Therefore, there is a need for an efficient algorithm
+that can detect faces quickly and reliably, even in real-time applications.
+
+Procedure
+
+1. Preprocessing
+Input images are converted to grayscale and normalized to a fixed size (e.g., 24×24 pixels).
+
+2. Feature Extraction
+Haar-like features are extracted to represent structural patterns of the face such as edges, eyes, nose bridge, and mouth regions.
+
+3. AdaBoost Training
+Multiple weak classifiers (decision stumps) are trained on the Haar features.
+AdaBoost assigns higher weights to misclassified samples and builds a strong classifier by combining weak classifiers.
+The most important features are selected automatically, reducing computation.
+
+4. Cascade of Classifiers
+Strong classifiers are arranged in stages (cascade).
+Early stages quickly reject non-face regions, while later stages apply more complex classifiers only to promising regions.
+This improves both speed and accuracy.
+
+5. Face Recognition (Optional)
+Once faces are detected, recognition can be performed using advanced methods like PCA (Eigenfaces),
+LDA (Fisherfaces), or deep learning models (CNNs, FaceNet, ArcFace).
+
+Conclusion
+
+The use of AdaBoost for face detection, especially in the Viola–Jones framework, has been a breakthrough in computer vision.
+It provides a fast and reliable method for detecting faces in real time and is lightweight enough to run on devices with limited computational power.
+While AdaBoost itself is mainly used for face detection, modern recognition systems often integrate deep learning models for identification.
+Thus, AdaBoost serves as a strong foundation in face detection pipelines and remains relevant in lightweight applications where speed and efficiency are critical.
